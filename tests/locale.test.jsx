@@ -70,7 +70,8 @@ test('Cantonese team retains current roster, translated biographies and text-onl
  const user = userEvent.setup(); visit('/pages/cnteam.html');
  await user.click(await screen.findByRole('button',{name:'睇Adrian Chan嘅簡介'}));
  expect(screen.getByRole('dialog')).toHaveTextContent('全球執行總監');
- expect(screen.getByRole('dialog')).toHaveTextContent('2026');
+ expect(screen.getByRole('link', { name: '個人網站' })).toHaveAttribute('href', 'https://adrianchan.vercel.app/');
+ expect(screen.getByText('TOC Digital Speech and Debate, 5th Annual #1（2026 年 12 月）準決賽選手').closest('a')).toBeNull();
  await user.click(screen.getByRole('button',{name:'關閉簡介'}));
  await user.click(screen.getByRole('button',{name:'歷屆成員',exact:true}));
  const alumni=screen.getByRole('region',{name:'歷屆成員'});

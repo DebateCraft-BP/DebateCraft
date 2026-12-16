@@ -12,8 +12,14 @@ const original = JSON.parse(await readFile('legacy/data/team_members.json', 'utf
 assert.deepEqual(roster, original.map(member => {
   member = { ...member, role: member.role?.trim().replace(/\bAdviser\b/g, 'Advisor') || 'Operations Team Member' };
   if (member.name === 'Adrian Chan') {
-    member.achievements = [...member.achievements];
+    const result = 'Semifinalist, TOC Digital Speech and Debate, 5th Annual #1 (December 2026)';
+    member.website = 'https://adrianchan.vercel.app/';
+    member.achievements = [result, ...member.achievements];
     member.achievements.splice(member.achievements.indexOf('Judge, HKEDO(2026)') + 1, 0, 'Judge, Pre-WUDC Ottowa(2026)');
+  }
+  if (member.name === 'Theodore W') {
+    member.badge = 'Hong Kong WSDC Development Team';
+    member.achievements = ['Hong Kong WSDC Development Team member', ...member.achievements];
   }
   if (!member.categories.includes('retired')) return member;
   const { image, ...text } = member;

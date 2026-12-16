@@ -26,6 +26,7 @@
 .team-dialog__container { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
 .team-dialog__content { min-height: 100%; }
 .team-dialog__content-bio p + p { margin-top: 2.4rem; }
+.team-dialog__content-bio a { text-decoration: underline; text-underline-offset: 0.15em; }
 .team-bio__school { color: #737373; }
 .team-bio__heading { margin-top: 3.2rem; font-weight: 500; }
 .team-bio__achievements { margin-top: 1.6rem; padding-left: 2rem; list-style: disc; }

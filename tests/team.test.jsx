@@ -89,7 +89,7 @@ test('Alumni shows six text-only entries with no portrait, initials, profile con
   expect(within(retired).getAllByRole('listitem')).toHaveLength(1);
 });
 
-test('a current member card opens their real biography without website or LinkedIn buttons', async () => {
+test('Adrian’s biography links only his website and lists his December TOC result', async () => {
   const user = userEvent.setup();
   loadRoster(currentRoster);
   renderTeam();
@@ -102,10 +102,31 @@ test('a current member card opens their real biography without website or Linked
   expect(within(dialog).getByText(member.school)).toBeInTheDocument();
   for (const achievement of member.achievements) expect(within(dialog).getByText(achievement)).toBeInTheDocument();
   expect(within(dialog).getByRole('img', { name: member.name })).toHaveAttribute('src', '/Images/Adrian.jpg');
-  expect(within(dialog).queryByRole('link')).not.toBeInTheDocument();
+  const website = within(dialog).getByRole('link', { name: 'Personal website' });
+  const result = within(dialog).getByText('Semifinalist, TOC Digital Speech and Debate, 5th Annual #1 (December 2026)');
+  expect(website).toHaveAttribute('href', 'https://adrianchan.vercel.app/');
+  expect(result.closest('a')).toBeNull();
+  expect(within(dialog).getAllByRole('link')).toHaveLength(1);
+  await user.tab();
+  await user.tab();
+  expect(website).toHaveFocus();
+  await user.tab();
+  expect(within(dialog).getByRole('button')).toHaveFocus();
   expect(within(dialog).getAllByRole('button')).toHaveLength(1);
   await user.click(within(dialog).getByRole('button', { name: 'Close biography' }));
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+});
+
+test.each([
+  ['/pages/team.html', 'Hong Kong WSDC Development Team', 'Hong Kong WSDC Development Team member'],
+  ['/pages/cnteam.html', '香港 WSDC 發展梯隊', '香港 WSDC 發展梯隊成員'],
+])('Theodore W’s biography shows his development team membership on %s', async (path, badge, achievement) => {
+  loadRoster(currentRoster);
+  window.history.replaceState(null, '', `${path}#member-theodore-w`);
+  render(<App />);
+  const dialog = await screen.findByRole('dialog', { name: 'Theodore W' });
+  expect(within(dialog).getByText(badge)).toBeInTheDocument();
+  expect(within(dialog).getByText(achievement)).toBeInTheDocument();
 });
 
 test('a biography keeps keyboard focus inside, locks scrolling, and Escape returns to its card', async () => {
